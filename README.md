@@ -19,6 +19,10 @@ Dov'è Anna? AnnaFinder mostra su un globo la posizione della rompighiaccio da r
 
 Per spostare lo spillo basta aggiornare `position.js`. Il campo `ship` è l'ultima posizione e il campo `track` contiene i punti già percorsi, dal più vecchio. `area` e `where` sono il nome della zona di mare, senza e con la preposizione ("Oceano Atlantico", "nell'Oceano Atlantico"). Le tappe e la rotta prevista si aggiornano da sole in base alla posizione.
 
+## Aggiornamento automatico
+
+Ogni 3 ore GitHub Actions esegue `scripts/update_position.py` (workflow `.github/workflows/update-position.yml`). Lo script legge l'ultima posizione AIS gratuita della nave dalla pagina pubblica di ShipInfo e, se è più nuova di quella pubblicata, aggiorna `position.js`. Scarta i dati che non tornano, per esempio un salto troppo lungo rispetto al tempo passato. Si può lanciare anche a mano da **Actions → Aggiorna la posizione della Laura Bassi → Run workflow**.
+
 ## Aprirla
 
 Basta aprire `index.html` in un browser, anche in locale, oppure pubblicarla con GitHub Pages. La pagina carica d3 da cdnjs e i caratteri da Google Fonts.
