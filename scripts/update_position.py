@@ -22,6 +22,7 @@ import math
 import os
 import re
 import sys
+import time
 import urllib.request
 
 URL = "https://www.shipinfo.net/find_vessel_LAURA%20BASSI_IMO-9114256_MMSI-247405400"
@@ -61,10 +62,17 @@ def page_text(raw):
     return re.sub(r"\s+", " ", "".join(p.parts)).strip()
 
 
-def fetch(url):
+def fetch(url, tries=3):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html", "Accept-Language": "en"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read().decode("utf-8", "replace")
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print(f"ShipInfo non risponde ({e}), riprovo tra 30 secondi.")
+            time.sleep(30)
 
 
 TS = r"(\d{1,2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}) UTC"
