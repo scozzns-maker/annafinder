@@ -1,0 +1,6 @@
+Questo file serve solo a far partire l'aggiornamento della posizione della Laura Bassi.
+Ogni 6 ore un'attività di Claude cambia la riga qui sotto: la modifica fa partire il
+workflow "Aggiorna la posizione della Laura Bassi", che legge ShipInfo e, se trova
+una posizione nuova, aggiorna position.js.
+
+Ultima sveglia: 2026-12-04 08:30 UTC

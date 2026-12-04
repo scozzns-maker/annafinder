@@ -1,20 +1,19 @@
 name: Aggiorna la posizione della Laura Bassi
 
 # Legge l'ultima posizione AIS gratuita da ShipInfo e, se e' nuova, aggiorna
-# position.js. Parte quando viene modificata l'issue "Sveglia AnnaFinder"
-# (un'attivita' di Claude lo fa ogni 6 ore), con il timer di GitHub o a mano
-# da Actions → "Run workflow".
+# position.js. Parte quando cambia sveglia.txt (un'attivita' di Claude lo
+# aggiorna ogni 6 ore), con il timer di GitHub o a mano da Actions →
+# "Run workflow".
 on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
-  issues:
-    types: [edited]
   push:
     branches: [main]
     paths:
       - ".github/workflows/update-position.yml"
       - "scripts/update_position.py"
+      - "sveglia.txt"
 
 permissions:
   contents: write
@@ -25,7 +24,6 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name != 'issues' || github.event.issue.title == 'Sveglia AnnaFinder'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
