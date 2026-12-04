@@ -21,7 +21,7 @@ Per spostare lo spillo basta aggiornare `position.js`. Il campo `ship` è l'ulti
 
 ## Aggiornamento automatico
 
-GitHub Actions esegue `scripts/update_position.py` (workflow `.github/workflows/update-position.yml`). Lo script legge l'ultima posizione AIS gratuita della nave dalla pagina pubblica di ShipInfo e, se è più nuova di quella pubblicata, aggiorna `position.js`. Scarta i dati che non tornano, per esempio un salto troppo lungo rispetto al tempo passato. Il workflow parte quando cambia `sveglia.txt`: un'attività programmata di Claude aggiorna quel file ogni 6 ore, perché il timer di GitHub su questo repository non parte. Si può lanciare anche a mano da **Actions → Aggiorna la posizione della Laura Bassi → Run workflow**.
+Ogni 3 ore GitHub Actions esegue `scripts/update_position.py` (workflow `.github/workflows/update-position.yml`). Lo script legge l'ultima posizione AIS gratuita della nave dalla pagina pubblica di ShipInfo e, se è più nuova di quella pubblicata, aggiorna `position.js`. Scarta i dati che non tornano, per esempio un salto troppo lungo rispetto al tempo passato. Si può lanciare anche a mano da **Actions → Aggiorna la posizione della Laura Bassi → Run workflow**.
 
 ## Aprirla
 

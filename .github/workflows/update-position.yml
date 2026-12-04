@@ -1,9 +1,7 @@
 name: Aggiorna la posizione della Laura Bassi
 
-# Legge l'ultima posizione AIS gratuita da ShipInfo e, se e' nuova, aggiorna
-# position.js. Parte quando cambia sveglia.txt (un'attivita' di Claude lo
-# aggiorna ogni 6 ore), con il timer di GitHub o a mano da Actions →
-# "Run workflow".
+# Ogni 3 ore legge l'ultima posizione AIS gratuita da ShipInfo e, se e' nuova,
+# aggiorna position.js. Si puo' lanciare a mano da Actions → "Run workflow".
 on:
   schedule:
     - cron: "17 */3 * * *"
@@ -13,7 +11,6 @@ on:
     paths:
       - ".github/workflows/update-position.yml"
       - "scripts/update_position.py"
-      - "sveglia.txt"
 
 permissions:
   contents: write
