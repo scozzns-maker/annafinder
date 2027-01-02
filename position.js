@@ -5,7 +5,7 @@
    track = punti già percorsi dopo il Mediterraneo centrale, dal più vecchio: [lon, lat, fix UTC oppure null se è solo un punto di passaggio]
    sources = siti da cui viene la posizione */
 window.ANNA = {
-  "ship": { "lon": 170.52301, "lat": -45.87406, "fix": "2027-01-01T15:03:00Z", "speed": 0.1, "course": 266 },
+  "ship": { "lon": 170.52301, "lat": -45.87406, "fix": "2027-01-01T23:35:00Z", "speed": 0.0, "course": 266 },
   "area": "Oceano Pacifico",
   "where": "nell'Oceano Pacifico",
   "track": [
